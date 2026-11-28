@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanvi's Fashion</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
+body { background:#fff5f7; text-align:center; }
+header { background:#ff0066; color:white; padding:25px; position:sticky; top:0; }
+header h1 { font-size:32px; }
+nav { background:#111; padding:12px; margin-top:15px; }
+nav a { color:white; text-decoration:none; margin:0 12px; font-weight:bold; }
+.offer { background:#ff0066; color:white; padding:15px; font-weight:bold; }
+.hero { padding:50px 20px; background:#ffd6e7; }
+.hero h2 { font-size:32px; margin:8px 0; }
+.hero button, .card button, .form button { background:#ff0066; color:white; border:none; padding:12px 25px; border-radius:25px; cursor:pointer; font-weight:bold; margin-top:10px; }
+.section { padding:30px 20px; }
+.products { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; }
+.card { background:white; width:260px; border-radius:15px; box-shadow:0 0 10px #ccc; padding-bottom:15px; }
+.card img { width:100%; height:300px; object-fit:cover; border-radius:15px 15px 0 0; }
+.price { color:#ff0066; font-weight:bold; font-size:18px; }
+.old { color:grey; text-decoration:line-through; }
+.form { background:white; padding:25px; max-width:400px; margin:auto; border-radius:15px; display:flex; flex-direction:column; gap:10px; }
+.form input, .form select { padding:12px; border:1px solid #ccc; border-radius:10px; }
+footer { background:#111; color:white; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>👗 TANVI'S FASHION 👗</h1>
+  <p>Trendy • Stylish • Affordable - By Tanvi</p>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<div class="offer">🔥 FESTIVE SALE - FLAT 50% OFF! Code: TANVI50 🔥</div>
+
+<section class="hero" id="home">
+  <h2>Hi! Main Tanvi 👋</h2>
+  <h2>Fashion Jo Tumhe Star Banaye! ✨</h2>
+  <p>New Collection | Premium Quality | Best Price</p>
+  <button onclick="shopNow()">Shop Now 🛍️</button>
+</section>
+
+<section class="section" id="collection">
+  <h2>🔥 Tanvi's Best Collection</h2><br>
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800">
+      <h3>Party Dress</h3>
+      <p><span class="old">₹1999</span> <span class="price">₹999</span></p>
+      <button onclick="addToCart('Party Dress')">Add To Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800">
+      <h3>Trendy Top</h3>
+      <p><span class="old">₹899</span> <span class="price">₹499</span></p>
+      <button onclick="addToCart('Trendy Top')">Add To Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=800">
+      <h3>Denim Jeans</h3>
+      <p><span class="old">₹1499</span> <span class="price">₹799</span></p>
+      <button onclick="addToCart('Denim Jeans')">Add To Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800">
+      <h3>Designer Saree</h3>
+      <p><span class="old">₹2999</span> <span class="price">₹1499</span></p>
+      <button onclick="addToCart('Designer Saree')">Add To Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800">
+      <h3>Stylish Handbag</h3>
+      <p><span class="old">₹1299</span> <span class="price">₹699</span></p>
+      <button onclick="addToCart('Handbag')">Add To Cart</button>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800">
+      <h3>Winter Jacket</h3>
+      <p><span class="old">₹2499</span> <span class="price">₹1299</span></p>
+      <button onclick="addToCart('Jacket')">Add To Cart</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <h2>🛍️ Order Now - Free Delivery!</h2><br>
+  <form class="form" onsubmit="placeOrder(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="text" placeholder="Phone Number" required>
+    <input type="text" placeholder="Full Address" required>
+    <select>
+      <option>Party Dress - ₹999</option>
+      <option>Trendy Top - ₹499</option>
+      <option>Denim Jeans - ₹799</option>
+      <option>Designer Saree - ₹1499</option>
+      <option>Handbag - ₹699</option>
+      <option>Jacket - ₹1299</option>
+    </select>
+    <select>
+      <option>Size - S</option>
+      <option>Size - M</option>
+      <option>Size - L</option>
+      <option>Size - XL</option>
+    </select>
+    <button type="submit">Place Order ✅</button>
+  </form>
+</section>
+
+<footer>© 2026 Tanvi's Fashion | Made By Tanvi ❤️ | Mumbai</footer>
+
+<script>
+function shopNow() {
+  document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+}
+function addToCart(name) {
+  alert(name + " Added to Cart! 🛍️");
+}
+function placeOrder(e) {
+  e.preventDefault();
+  alert("Order Done! Tanvi tumhara order bhej degi! ✅");
+}
+</script>
+
+</body>
+</html>
